@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter One</title>
+<meta name="claude:search" content="A romantic animated surprise page for a couple. Hearts float up the screen and burst when tapped. Five photos are dealt like Polaroids that slowly develop, then it ends with a 'to be continued' page. Built for phones.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300&family=Caveat:wght@500&display=swap">
+<style>
+:root{--ink:#1a0f1e;--plum:#3a1c3f;--rose:#f2a7b5;--gold:#f6d28b;--paper:#fbf3ea;--text:#fbf3ea}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{background:radial-gradient(ellipse at 50% 15%,var(--plum),var(--ink) 75%);color:var(--text);font-family:Fraunces,Georgia,serif;height:100dvh}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));transition:opacity 1.2s;z-index:2}
+.hidden{opacity:0;pointer-events:none}
+h1{font-weight:300;font-size:clamp(2rem,9vw,3.6rem);margin:0 0 .4em;font-style:italic;line-height:1.15}
+p{font-weight:300;font-size:clamp(1.1rem,4.6vw,1.4rem);max-width:24ch;line-height:1.5;margin:.35em 0;opacity:.9}
+button{font:inherit;font-weight:600;color:var(--ink);background:linear-gradient(135deg,var(--gold),var(--rose));border:0;border-radius:999px;padding:.95em 2.2em;min-height:52px;cursor:pointer;box-shadow:0 0 28px rgba(242,167,181,.45);animation:beat 2.4s ease-in-out infinite}
+button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none;animation:none}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.06)}24%{transform:scale(1)}36%{transform:scale(1.04)}}
+#lamp{position:absolute;left:50%;top:40%;width:90vmin;height:90vmin;margin:-45vmin 0 0 -45vmin;border-radius:50%;background:radial-gradient(circle,rgba(246,210,139,.2),transparent 65%);animation:breathe 6s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes breathe{50%{transform:scale(1.15);opacity:.65}}
+.line{opacity:0;animation:in 1.6s forwards}
+@keyframes in{to{opacity:1}}
+#table{position:absolute;inset:0}
+.pol{position:absolute;left:50%;top:44%;width:min(60vw,250px);background:var(--paper);padding:9px 9px 42px;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.6);transform:translate(-50%,-170%) scale(.9);opacity:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.pol.dealt{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}
+.ph{aspect-ratio:4/5;background:linear-gradient(135deg,#5a2f55,#c77a90);overflow:hidden;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:.8rem}
+.pol img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(14px) sepia(1) brightness(.5) saturate(.4);transition:filter 5s ease-out 1s}
+.pol.dealt img{filter:none}
+.cap{position:absolute;left:8px;right:8px;bottom:7px;font-family:Caveat,cursive;font-size:1.3rem;color:#4a2f3a;text-align:center;line-height:1.1}
+#hud{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));text-align:center;z-index:3}
+#hint{display:block;font-size:.9rem;opacity:.65;margin-top:.8em;min-height:1.2em}
+.lock{border:1px dashed var(--rose);border-radius:14px;padding:1em 1.4em;margin:1.6em 0;color:var(--rose);font-style:italic}
+#hearts{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.heart{position:absolute;bottom:-60px;pointer-events:auto;cursor:pointer;padding:10px;line-height:1;color:var(--rose);text-shadow:0 0 14px rgba(242,167,181,.7);animation:rise linear forwards,sway ease-in-out infinite alternate;user-select:none;-webkit-user-select:none}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-120dvh)}}
+@keyframes sway{from{margin-left:-14px}to{margin-left:14px}}
+.bit{position:absolute;pointer-events:none;line-height:1;color:var(--rose);animation:pop .9s ease-out forwards}
+@keyframes pop{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(var(--rot));opacity:0}}
+@media (prefers-reduced-motion:reduce){#lamp,button{animation:none}.pol{transition:opacity .4s}.pol img{transition:none}}
+</style>
+</head>
+<body>
+<div id="lamp"></div>
+<div id="hearts" aria-hidden="true"></div>
+
+<section class="scene" id="s-intro">
+  <div id="introText"></div>
+  <button id="begin" class="hidden" style="margin-top:1.6em">Open</button>
+</section>
+
+<section class="scene hidden" id="s-table">
+  <div id="table"></div>
+  <div id="hud"><button id="deal">Deal a memory</button><span id="hint"></span></div>
+</section>
+
+<section class="scene hidden" id="s-end">
+  <h1 class="line">Chapter One</h1>
+  <p class="line" style="animation-delay:1.5s">That was only the beginning.</p>
+  <div class="lock line" style="animation-delay:3.5s">Chapter Two: unlocking soon</div>
+  <button class="ghost line" id="again" style="animation-delay:5s">Watch again</button>
+</section>
+
+<script>
+(function(){
+  var NAME="Marizz";
+  var PHOTOS=["./img-1.jpg","./img-2.jpg","./img-3.jpg","./img-4.jpg","./img-5.jpg"]; /* data URIs of img-1..img-5 go here */
+  var CAPTIONS=["You and me, just like this","We look so good together","My favourite you","The sweetest part of my life","Now let me take you away"];
+  var LAYOUT=[[-12,-15,-6],[13,-9,5],[-9,9,-3],[14,15,7],[0,1,-1]];
+  var $=function(i){return document.getElementById(i)};
+  var cur=0,reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(id){["s-intro","s-table","s-end"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)})}
+
+  /* floating hearts, tap to burst */
+  var layer=$("hearts"),glyphs=["\u2665","\u2764","\u2661"];
+  function burst(x,y){
+    for(var i=0;i<12;i++){
+      var b=document.createElement("div");b.className="bit";b.textContent=glyphs[i%3];
+      var a=Math.PI*2*i/12+Math.random()*.5,d=50+Math.random()*70;
+      b.style.left=x+"px";b.style.top=y+"px";b.style.fontSize=(10+Math.random()*14)+"px";
+      b.style.setProperty("--dx",Math.cos(a)*d+"px");b.style.setProperty("--dy",Math.sin(a)*d+"px");b.style.setProperty("--rot",(Math.random()*120-60)+"deg");
+      layer.appendChild(b);setTimeout(function(el){el.remove()}.bind(null,b),950);
+    }
+    if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
+  }
+  function spawn(){
+    if(document.hidden||layer.children.length>40)return;
+    var h=document.createElement("div");h.className="heart";h.textContent=glyphs[Math.floor(Math.random()*3)];
+    var size=26+Math.random()*30,dur=7+Math.random()*6;
+    h.style.left=Math.random()*88+"vw";h.style.fontSize=size+"px";
+    h.style.animationDuration=dur+"s,"+(2+Math.random()*2)+"s";
+    h.style.opacity=.55+Math.random()*.45;
+    h.addEventListener("pointerdown",function(e){e.preventDefault();var r=h.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);h.remove()});
+    layer.appendChild(h);setTimeout(function(){h.remove()},dur*1000+200);
+  }
+  if(!reduce){setInterval(spawn,650);for(var k=0;k<6;k++)setTimeout(spawn,k*250)}
+
+  /* polaroids */
+  function build(){
+    var t=$("table");t.innerHTML="";cur=0;
+    for(var i=0;i<5;i++){
+      var d=document.createElement("div");d.className="pol";d.id="p"+i;d.style.zIndex=i;
+      d.style.setProperty("--x",LAYOUT[i][0]+"vw");d.style.setProperty("--y",LAYOUT[i][1]+"vh");d.style.setProperty("--r",LAYOUT[i][2]+"deg");
+      d.innerHTML='<div class="ph">'+(PHOTOS[i]?'<img alt="Our photo '+(i+1)+'" src="'+PHOTOS[i]+'">':'Photo '+(i+1))+'</div><div class="cap"></div>';
+      d.querySelector(".cap").textContent=CAPTIONS[i];
+      t.appendChild(d);
+    }
+    $("deal").textContent="Deal a memory";$("hint").textContent="1 of 5";
+  }
+  function deal(){
+    var p=$("p"+cur);if(!p)return;p.classList.add("dealt");cur++;
+    if(cur<5){$("hint").textContent=(cur+1)+" of 5"}
+    else{$("hint").textContent="";$("deal").textContent="Turn the page"}
+  }
+  $("deal").onclick=function(){if(cur<5){deal()}else{show("s-end");$("deal").textContent="Deal a memory"}};
+
+  /* intro */
+  var lines=[NAME?NAME+",":"Hey you,","I made you something.","It's small.","But it's the first page of something bigger."];
+  var box=$("introText");
+  lines.forEach(function(l,i){
+    var p=document.createElement(i===4?"h1":"p");if(i===4){p.style.fontSize="clamp(1.7rem,8vw,2.8rem)";p.style.maxWidth="14ch";p.style.marginTop=".6em"}
+    p.className="line";p.style.animationDelay=(i*1.8)+"s";p.textContent=l;box.appendChild(p);
+  });
+  setTimeout(function(){$("begin").classList.remove("hidden")},lines.length*1800+600);
+  build();
+  $("begin").onclick=function(){show("s-table")};
+  $("again").onclick=function(){build();show("s-table")};
+})();
+</script>
+</body>
+</html>

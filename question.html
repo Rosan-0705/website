@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A question for you</title>
+<meta name="claude:search" content="A romantic love proposal page. A sealed letter opens, a few warm lines appear, then the big question with Yes and No buttons. The No button runs away and Yes grows; Yes starts a hearts celebration. Like a will-you-be-my-valentine page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Caveat:wght@500;700&display=swap">
+<style>
+:root{
+  --night:#1d1240; --plum:#4a1d5c; --rose:#ff6b8b; --blush:#ffc2d1; --gold:#ffd88a; --ink:#fff4ee;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;min-height:100%;color:var(--ink);overflow:hidden;
+  font-family:"Fraunces",Georgia,serif;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff9 50%,transparent 51%),
+    radial-gradient(1px 1px at 78% 12%,#fff8 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 62% 38%,#fff7 50%,transparent 51%),
+    radial-gradient(1px 1px at 30% 62%,#fff8 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 70%,#fff9 50%,transparent 51%),
+    radial-gradient(1px 1px at 8% 88%,#fff7 50%,transparent 51%),
+    radial-gradient(ellipse at 50% 110%,#ff6b8b55,transparent 60%),
+    linear-gradient(170deg,var(--night),var(--plum));
+  background-attachment:fixed;
+}
+main{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;position:relative;z-index:2}
+.stage{display:none;max-width:30rem;width:100%}
+.stage.on{display:block;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hand{font-family:"Caveat",cursive;font-weight:700;color:var(--gold);font-size:1.7rem;margin:0 0 .6rem}
+h1{font-weight:500;font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.15;margin:0 0 1.4rem}
+p.line{font-style:italic;font-weight:400;font-size:clamp(1.25rem,4.6vw,1.6rem);line-height:1.55;margin:0 auto 1.6rem;max-width:26rem;min-height:5.5em}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{background:linear-gradient(135deg,var(--rose),#ff9a76);color:#2a0a1c;font-weight:500;font-size:1.15rem;padding:.85em 2em;border-radius:999px;box-shadow:0 8px 30px #ff6b8b66;transition:transform .2s}
+.btn:hover{transform:scale(1.05)}
+.ghost{background:transparent;border:1.5px solid var(--blush);color:var(--blush);padding:.7em 1.6em;border-radius:999px;font-size:1rem}
+/* envelope */
+.env{position:relative;width:min(78vw,17rem);aspect-ratio:1.45;margin:0 auto 2rem;background:var(--blush);border-radius:10px;box-shadow:0 20px 60px #0007,0 0 80px #ff6b8b55;animation:float 4s ease-in-out infinite}
+.env::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to bottom right,transparent 49.5%,#e8899f 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#e8899f 50%) right/50% 100% no-repeat}
+.env::after{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:#f5a3b8;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);z-index:2;font-size:2.4rem;filter:drop-shadow(0 4px 8px #0006);animation:beat 1.4s infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes beat{0%,100%{transform:translate(-50%,-30%) scale(1)}15%{transform:translate(-50%,-30%) scale(1.2)}30%{transform:translate(-50%,-30%) scale(1)}}
+/* question */
+.ask{display:flex;gap:1.4rem;justify-content:center;align-items:center;flex-wrap:wrap;min-height:6rem}
+#yes{font-size:1.3rem;transition:transform .25s}
+#no{background:#ffffff1c;border:1.5px solid #ffffff55;border-radius:999px;padding:.7em 1.6em;font-size:1rem;transition:left .25s,top .25s}
+#no.fly{position:fixed;z-index:5}
+.dots{display:flex;gap:.5rem;justify-content:center;margin-top:1.8rem}
+.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff40}.dots i.a{background:var(--rose)}
+/* floating hearts */
+.heart{position:fixed;bottom:-2rem;z-index:1;pointer-events:none;animation:up linear forwards;opacity:.0}
+@keyframes up{10%{opacity:.8}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.big{font-size:5rem;animation:beat2 1.2s infinite}
+@keyframes beat2{50%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="stage on" id="s0">
+    <p class="hand">for you</p>
+    <div class="env" aria-hidden="true"><span class="seal">❤️</span></div>
+    <h1>I wrote you something</h1>
+    <button class="btn" id="open">Open the letter</button>
+  </section>
+
+  <section class="stage" id="s1">
+    <p class="hand">a few things I’ve been meaning to say</p>
+    <p class="line" id="line" aria-live="polite"></p>
+    <button class="btn" id="next">Keep reading</button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="stage" id="s2">
+    <p class="hand">so here’s the question</p>
+    <h1>Will you be mine?</h1>
+    <div class="ask">
+      <button class="btn" id="yes">Yes 💖</button>
+      <button id="no">No</button>
+    </div>
+    <p class="hand" id="hint" style="font-size:1.4rem;margin-top:1.6rem;min-height:2rem"></p>
+  </section>
+
+  <section class="stage" id="s3">
+    <div class="big">💞</div>
+    <h1>You said yes!</h1>
+    <p class="line" style="min-height:0">You just made me the happiest person in the world. I promise to make you smile every single day.</p>
+    <p class="hand">forever starts today ✨</p>
+  </section>
+</main>
+
+<script>
+const lines=[
+  "Some people make an ordinary day feel like a lantern lit just for you.",
+  "You are that person for me.",
+  "Every good moment I have, I catch myself wishing I could share it with you."
+];
+const $=id=>document.getElementById(id);
+const show=n=>{document.querySelectorAll('.stage').forEach((s,i)=>s.classList.toggle('on',i===n))};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function heart(emoji,size,dur){
+  const h=document.createElement('span');
+  h.className='heart';h.textContent=emoji||['💗','💖','💕','✨'][Math.random()*4|0];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(size||(14+Math.random()*22))+'px';
+  h.style.animationDuration=(dur||(7+Math.random()*6))+'s';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),14000);
+}
+if(!reduce){setInterval(()=>heart(),1100)}
+
+$('open').onclick=()=>{show(1);i=0;render()};
+let i=0;
+$('dots').innerHTML=lines.map(()=>'<i></i>').join('');
+function render(){
+  $('line').textContent=lines[i];
+  [...$('dots').children].forEach((d,k)=>d.classList.toggle('a',k===i));
+  $('next').textContent=i===lines.length-1?'One last thing':'Keep reading';
+}
+$('next').onclick=()=>{ if(i<lines.length-1){i++;render()} else show(2) };
+
+let tries=0,scale=1;
+const notes=["Are you sure? 🥺","Think again…","Please? 🥹","That button seems broken 😌","Okay, now you’re just teasing me","The Yes button looks so lonely…"];
+const no=$('no'),yes=$('yes');
+function dodge(e){
+  if(e&&e.cancelable)e.preventDefault();
+  tries++;
+  scale=Math.min(scale+.18,2.6);yes.style.transform='scale('+scale+')';
+  $('hint').textContent=notes[(tries-1)%notes.length];
+  no.classList.add('fly');
+  const w=no.offsetWidth,h=no.offsetHeight,pad=12;
+  no.style.left=Math.max(pad,Math.random()*(innerWidth-w-pad*2)+pad)+'px';
+  no.style.top=Math.max(pad,Math.random()*(innerHeight-h-pad*2)+pad)+'px';
+}
+no.addEventListener('pointerenter',dodge);
+no.addEventListener('pointerdown',dodge);
+no.addEventListener('click',dodge);
+no.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')dodge(e)});
+
+yes.onclick=()=>{
+  no.style.display='none';show(3);
+  for(let k=0;k<60;k++)setTimeout(()=>heart(['💖','💗','💞','💕','🌹','✨'][k%6],20+Math.random()*30,4+Math.random()*4),k*70);
+};
+</script>
+</body>
+</html>
