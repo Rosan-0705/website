@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A New Year surprise</title>
+<meta name="claude:search" content="An interactive New Year 2027 greeting in five steps. The visitor opens a letter, catches stars, develops a photo, reads a note and releases sky lanterns. A romantic digital card on a night-sky background.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--sky:#171a45;--deep:#0d0f2e;--ink:#fdf3e1;--gold:#ffc766;--rose:#ff8fa3;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(var(--deep),var(--sky) 70%,#4a2c5e);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow:hidden}
+section{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:20px;box-sizing:border-box;overflow:auto;position:relative;z-index:1}
+section.on{display:flex;justify-content:safe center}
+h1{font:400 clamp(1.8rem,8vw,3rem)/1.2 Fraunces,Georgia,serif;margin:0;max-width:16ch}
+p{margin:0;max-width:34ch}
+button{font:700 1rem Nunito,system-ui,sans-serif;border:0;border-radius:99px;padding:13px 28px;background:var(--gold);color:#2a1a10;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.env{width:220px;height:140px;padding:0;border-radius:10px;background:var(--ink);position:relative;box-shadow:0 0 50px #ffc76655}
+.env:before{content:"";position:absolute;inset:0;background:#f0dcbb;clip-path:polygon(0 0,100% 0,50% 62%)}
+.env:after{content:"♥";position:absolute;left:0;right:0;top:62px;color:#d9486a;font-size:2.4rem}
+#field{position:relative;width:min(340px,100%);height:min(320px,48vh);flex:none}
+.star{position:absolute;padding:8px;background:none;color:var(--gold);font-size:2.4rem;transition:opacity .4s,transform .4s}
+.star.got{opacity:0;transform:scale(2);pointer-events:none}
+.polaroid{background:var(--ink);color:#3a2a35;padding:12px 12px 8px;width:min(290px,78vw,42vh);rotate:-2deg;box-shadow:0 18px 40px #0008;flex:none}
+.frame{aspect-ratio:4/5;background:#6b4a6e;color:var(--ink);display:grid;place-items:center;overflow:hidden;filter:brightness(.12) sepia(1);transition:filter .5s}
+.frame img{width:100%;height:100%;object-fit:contain}
+.frame.lit{filter:none}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;flex-shrink:0}
+.polaroid span{font:italic 1.2rem Fraunces,Georgia,serif}
+#note{min-height:11em;font:400 1.2rem/1.7 Fraunces,Georgia,serif}
+.lamp{position:fixed;bottom:-70px;z-index:2;width:46px;height:60px;padding:0;cursor:pointer;touch-action:manipulation;border-radius:45% 45% 25% 25%;background:linear-gradient(#ffe2a8,#ff9a4d);box-shadow:0 0 24px #ffb35c;animation:up 10s linear forwards}
+.bit{position:fixed;z-index:3;color:var(--rose);font-size:1.6rem;pointer-events:none;animation:pop .9s ease-out forwards}
+@keyframes pop{to{translate:var(--x) var(--y);opacity:0}}
+@keyframes up{to{translate:30px -115vh;opacity:.2}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section class="on">
+  <h1>Something is waiting for you, my love</h1>
+  <button class="env" aria-label="Open the letter" onclick="go(1)"></button>
+  <p>Tap the letter to open it.</p>
+</section>
+<section>
+  <h1>Catch five stars</h1>
+  <p id="say">Each one holds something about you.</p>
+  <div id="field"></div>
+  <button id="n1" hidden onclick="go(2)">See what they lead to</button>
+</section>
+<section>
+  <h1>Where our story started</h1>
+  <div class="polaroid"><div class="frame" id="frame">First photo</div><span>Our first click</span></div>
+  <button id="dev" onclick="develop()">Tap to develop</button>
+  <button id="n2" hidden onclick="go(3)">One more photo</button>
+</section>
+<section>
+  <h1>And then there is this one</h1>
+  <div class="polaroid"><div class="frame lit" id="frame2">Second photo</div><span>Looks cute together</span></div>
+  <button onclick="go(4);type()">Read my note</button>
+</section>
+<section>
+  <h1>For you</h1>
+  <p id="note" aria-live="polite"></p>
+  <button onclick="go(5)">One last thing</button>
+</section>
+<section>
+  <h1>Happy New Year 2027</h1>
+  <p id="end">Make a wish for us, then send it into the sky.</p>
+  <button onclick="release()">Release the lanterns</button>
+  <button onclick="location.reload()" style="background:none;color:var(--ink);text-decoration:underline">Start again</button>
+</section>
+<script>
+const PHOTO="./imgs/img-7.jpg",PHOTO2="./imgs/img-6.jpg";/* photo data URIs go here */
+const S=document.querySelectorAll('section'),$=id=>document.getElementById(id);
+function go(i){S.forEach((s,j)=>s.classList.toggle('on',i===j))}
+const lines=["Your smile fixes my worst days.","You listen, even when I ramble.","You make ordinary days feel special.","I feel at home with you.","And I still get happy seeing your name on my phone."];
+let got=0;
+[[5,10],[65,2],[38,40],[8,68],[70,65]].forEach(([x,y])=>{
+  const b=document.createElement('button');b.className='star';b.textContent='★';b.setAttribute('aria-label','Catch star');
+  b.style.left=x+'%';b.style.top=y+'%';
+  b.onclick=()=>{b.classList.add('got');b.disabled=true;$('say').textContent=lines[got++];if(got===5)$('n1').hidden=false};
+  $('field').append(b);
+});
+if(PHOTO){const im=new Image();im.src=PHOTO;im.alt='Us on our first date';$('frame').replaceChildren(im)}
+if(PHOTO2){const im=new Image();im.src=PHOTO2;im.alt='The two of us together';$('frame2').replaceChildren(im)}
+function develop(){$('frame').style.filter='none';$('dev').hidden=true;$('n2').hidden=false}
+function type(){const t="From our first date to this brand new year, you are still my favourite part of it. Thank you for every laugh and every bit of patience. In 2027, I want many more photos with you. With love, Roshan";let i=0;const k=setInterval(()=>{$('note').textContent=t.slice(0,++i);if(i>=t.length)clearInterval(k)},35)}
+function release(){for(let i=0;i<14;i++){const l=document.createElement('button');l.className='lamp';l.setAttribute('aria-label','Pop lantern');l.onpointerdown=l.onclick=()=>burst(l);l.style.left=Math.random()*90+'%';l.style.animationDelay=Math.random()*2+'s';document.body.append(l);setTimeout(()=>l.remove(),13000)}$('end').textContent="Tap a lantern to see the wish inside."}
+const wishes=['More dates together','More laughing till it hurts','A trip, just us two','Fewer goodbyes','Many more photos','Me, still choosing you'];
+let w=0;
+function burst(l){if(!l.isConnected)return;const r=l.getBoundingClientRect();l.remove();$('end').textContent=wishes[w++%wishes.length];for(let i=0;i<10;i++){const h=document.createElement('span');h.className='bit';h.textContent=i%2?'♥':'✦';h.style.left=r.left+12+'px';h.style.top=r.top+15+'px';h.style.setProperty('--x',Math.cos(i*.63)*80+'px');h.style.setProperty('--y',Math.sin(i*.63)*80+'px');document.body.append(h);setTimeout(()=>h.remove(),900)}}
+</script>
+</body>
+</html>
